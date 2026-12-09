@@ -1,0 +1,2 @@
+import PageHero from "@/components/PageHero";
+export default function CustomerStories(){return <><PageHero eyebrow="Customer Stories · Future" title="Real Stories, Clearly Verified." description="Customer stories will be published only with approved merchant information and backed-up results."/><section className="section"><div className="container-site rounded-xl border border-dashed border-[#D8D8D8] p-10 text-center text-[#666]">No merchant stories are available yet.</div></section></>}

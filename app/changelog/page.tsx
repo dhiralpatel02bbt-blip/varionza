@@ -1,0 +1,2 @@
+import PageHero from "@/components/PageHero";
+export default function Changelog(){return <><PageHero eyebrow="Changelog · Future" title="Product Updates." description="Verified VARIONZA releases will be listed here."/><section className="section"><div className="container-site max-w-3xl border-l-2 border-[#E8E8E8] pl-6"><p className="text-sm font-bold text-[#ED801D]">No releases published</p><p className="mt-3 text-[#666]">Release notes are not invented and will appear after verified product updates.</p></div></section></>}

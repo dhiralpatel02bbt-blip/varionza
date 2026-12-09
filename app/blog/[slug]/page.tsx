@@ -1,0 +1,2 @@
+import PageHero from "@/components/PageHero";
+export default function BlogArticle({params}:{params:{slug:string}}){return <><PageHero eyebrow="Blog" title="Article Coming Soon" description={`No published article is available for "${params.slug}".`}/><section className="section"><div className="container-site max-w-3xl leading-8 text-[#666]"><p>Verified article content has not been provided yet. This route is reserved for approved blog publications.</p></div></section></>}
