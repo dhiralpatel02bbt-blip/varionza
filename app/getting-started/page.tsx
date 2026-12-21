@@ -1,4 +1,21 @@
-"use client";
-import { useState } from "react";
+import GuideSteps from "@/components/GuideSteps";
 import PageHero from "@/components/PageHero";
-export default function GettingStarted(){const [step,setStep]=useState(0);const steps=[["Welcome","Review the customization goals for your products."],["Installation","Install VARIONZA from the Shopify App Store."],["First Option Set","Create a reusable set and add the option types you need."],["Assign Products","Select the Shopify products that should use the set."],["Enable Storefront Display","Activate the app embed or required theme setting."],["Test Customization","Preview selections on desktop and mobile before launch."],["Common Problems","Check assignment, theme activation, and saved option status."]];return <><PageHero eyebrow="Getting Started" title="Welcome to VARIONZA." description="Follow these steps to set up your first product customization experience."/><section className="section"><div className="container-site grid gap-8 lg:grid-cols-[260px_1fr]"><aside><div className="flex flex-col">{steps.map(([title],i)=><button key={title} onClick={()=>setStep(i)} className={`border-l-2 px-4 py-3 text-left text-sm ${step===i?"border-[#ED801D] font-bold text-[#ED801D]":"border-[#E8E8E8] text-[#666]"}`}>{i+1}. {title}</button>)}</div></aside><div className="min-h-[320px] rounded-2xl border border-[#E8E8E8] p-8"><p className="text-sm font-bold text-[#ED801D]">STEP {step+1}</p><h2 className="mt-3 text-3xl font-bold">{steps[step][0]}</h2><p className="mt-5 max-w-2xl leading-8 text-[#666]">{steps[step][1]}</p><div className="mt-8 flex gap-3"><button disabled={step===0} onClick={()=>setStep(step-1)} className="btn btn-outline disabled:opacity-40">Previous</button><button disabled={step===steps.length-1} onClick={()=>setStep(step+1)} className="btn btn-primary disabled:opacity-40">Next step</button></div></div></div></section></>}
+
+const steps: [title: string, text: string][] = [
+  ["Welcome", "Review the customization goals for your products."],
+  ["Installation", "Install VARIONZA from the Shopify App Store."],
+  ["First Option Set", "Create a reusable set and add the option types you need."],
+  ["Assign Products", "Select the Shopify products that should use the set."],
+  ["Enable Storefront Display", "Activate the app embed or required theme setting."],
+  ["Test Customization", "Preview selections on desktop and mobile before launch."],
+  ["Common Problems", "Check assignment, theme activation, and saved option status."],
+];
+
+export default function GettingStarted() {
+  return (
+    <>
+      <PageHero animated eyebrow="Getting Started" title="Welcome to VARIONZA." description="Follow these steps to set up your first product customization experience."/>
+      <section className="section"><div className="container-site max-w-6xl"><GuideSteps steps={steps}/></div></section>
+    </>
+  );
+}

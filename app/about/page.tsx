@@ -1,5 +1,6 @@
 import InfoPage from "@/components/InfoPage";
-export default function About(){return <InfoPage eyebrow="About Us" title="Making Product Customization Easier." description="VARIONZA exists to help Shopify merchants offer clearer, more flexible product choices." sections={[
+import OptionBurst from "@/components/OptionBurst";
+export default function About(){return <InfoPage animated visual={<OptionBurst/>} eyebrow="About Us" title="Making Product Customization Easier." description="VARIONZA exists to help Shopify merchants offer clearer, more flexible product choices." sections={[
 {title:"Our Story",text:"VARIONZA is a Shopify product customization app focused on one practical need: helping merchants move beyond the limits of standard variant structures."},
 {title:"Our Mission",text:"Make product personalization easier for merchants and easier for customers to understand."},
 {title:"Our Vision",text:"Create a flexible customization experience that fits the product, the store, and the shopper."},

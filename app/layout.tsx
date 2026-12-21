@@ -3,7 +3,9 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteMotion from "@/components/SiteMotion";
 import { Suspense } from "react";
+import "lenis/dist/lenis.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -25,12 +27,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Suspense fallback={<div className="h-[76px] border-b border-[#E8E8E8] bg-white" />}>
           <Header />
         </Suspense>
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <Suspense fallback={<div className="flex flex-1 flex-col"><main className="flex-1">{children}</main><Footer /></div>}>
+          <SiteMotion>
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </SiteMotion>
+        </Suspense>
       </body>
     </html>
   );

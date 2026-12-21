@@ -1,4 +1,34 @@
-import PageHero from "@/components/PageHero";
-import SubmissionForm from "@/components/SubmissionForm";
+import ContactSection from "@/components/ContactSection";
 import FAQ from "@/components/FAQ";
-export default function Contact(){return <><PageHero eyebrow="Contact" title="Let&apos;s Talk About Your Store." description="Ask a question, request support, or discuss a business inquiry."/><section className="section"><div className="container-site grid gap-12 lg:grid-cols-[.65fr_1.35fr]"><div><p className="text-sm font-bold text-[#ED801D]">CONTACT INFORMATION</p><h2 className="mt-3 text-3xl font-bold">How can we help?</h2><p className="mt-5 leading-8 text-[#666]">Use the form for general questions, technical support, billing questions, and partnership inquiries.</p><div className="mt-8 space-y-4 text-sm"><p><b>Support:</b> Submit a support request</p><p><b>Business inquiries:</b> Select Partnership</p></div></div><div className="rounded-2xl border border-[#E8E8E8] p-6 md:p-8"><SubmissionForm type="contact" submitLabel="Send message" consent="I agree to the use of this information for responding to my inquiry." fields={[{name:"name",label:"Full Name",required:true},{name:"email",label:"Email Address",type:"email",required:true},{name:"subject",label:"Subject",required:true},{name:"inquiryType",label:"Inquiry Type",options:["General Inquiry","Technical Support","Billing Question","Partnership","Other"],required:true},{name:"storeUrl",label:"Store URL (Optional)",type:"url"},{name:"message",label:"Message",textarea:true,required:true}]}/></div></div></section><section className="section bg-[#FAFAFA]"><div className="container-site max-w-4xl"><h2 className="mb-8 text-3xl font-bold">Contact FAQs</h2><FAQ items={[{question:"How quickly will I receive a response?",answer:"Response timing depends on the inquiry and support availability."},{question:"What should I include in a technical request?",answer:"Include your store URL, the affected product, theme details, and steps to reproduce the issue."}]}/></div></section></>}
+import PageHero from "@/components/PageHero";
+import ScrollMotion from "@/components/ScrollMotion";
+import type { FormField } from "@/components/SubmissionForm";
+
+const fields: FormField[] = [
+  { name: "name", label: "Full Name", required: true },
+  { name: "email", label: "Email Address", type: "email", required: true },
+  { name: "subject", label: "Subject", required: true },
+  { name: "inquiryType", label: "Inquiry Type", options: ["General Inquiry", "Technical Support", "Billing Question", "Partnership", "Other"], required: true },
+  { name: "storeUrl", label: "Store URL (Optional)", type: "url" },
+  { name: "message", label: "Message", textarea: true, required: true },
+];
+
+const faqs = [
+  { question: "How quickly will I receive a response?", answer: "Response timing depends on the inquiry and support availability." },
+  { question: "What should I include in a technical request?", answer: "Include your store URL, the affected product, theme details, and steps to reproduce the issue." },
+];
+
+export default function Contact() {
+  return (
+    <>
+      <PageHero animated eyebrow="Contact" title="Let&apos;s Talk About Your Store." description="Ask a question, request support, or discuss a business inquiry."/>
+      <ScrollMotion>
+        <section className="section"><ContactSection fields={fields}/></section>
+        <section className="section bg-[#FAFAFA]"><div className="container-site max-w-4xl">
+          <h2 data-heading className="mb-8 text-2xl font-bold sm:text-3xl">Contact FAQs</h2>
+          <div data-reveal><FAQ items={faqs}/></div>
+        </div></section>
+      </ScrollMotion>
+    </>
+  );
+}
