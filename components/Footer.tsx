@@ -46,9 +46,15 @@ export default function Footer() {
           <FooterColumn title="Resources" links={[["Documentation","/documentation"],["Getting Started","/getting-started"],["Help Center","/support"],["FAQs","/faqs"],["Feature Request","/feature-request"]]} />
           <FooterColumn title="Company" links={[["About Us","/about"],["Contact Us","/contact"],["Privacy Policy","/privacy-policy"],["Terms","/terms"]]} />
         </div>
-        <div className="flex flex-col gap-4 pt-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 VARIONZA. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1 *:py-1.5"><Link href="/refund-policy">Refund Policy</Link><Link href="/cookie-policy">Cookie Policy</Link><a href="https://apps.shopify.com/" target="_blank" rel="noreferrer">Shopify App Store</a></div>
+        <div className="flex flex-col gap-4 pt-6 text-xs text-white/55 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+            <p>© 2026 VARIONZA. All rights reserved.</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 *:py-1.5"><Link href="/refund-policy">Refund Policy</Link><Link href="/cookie-policy">Cookie Policy</Link><a href="https://apps.shopify.com/" target="_blank" rel="noreferrer">Shopify App Store</a></div>
+          </div>
+          <p className="flex items-center gap-2 text-sm text-white/65">
+            <span aria-hidden="true" className="rounded-[3px] border border-[#ED801D] px-1 text-[11px] font-black leading-4 tracking-tighter text-[#ED801D]">BT</span>
+            Built by Byte Brilliance Tech
+          </p>
         </div>
       </div>
     </footer>
